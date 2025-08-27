@@ -44,6 +44,12 @@ def main():
                 print("Game Over!")
                 pygame.quit()
                 return
+            
+        for ast in asteroid:
+            for bullet in shots:
+                if ast.collides_with(bullet):
+                    ast.split()
+                    bullet.kill()
 
 	    #Fills screen and populate player
         screen.fill((0, 0, 0))
